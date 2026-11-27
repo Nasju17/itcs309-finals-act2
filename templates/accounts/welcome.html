@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Get Started{% endblock %}
+
+{% block page_class %}welcome-page{% endblock %}
+{% block card_class %}welcome-card{% endblock %}
+
+{% block heading %}
+<div class="heading">
+    <h1>Welcome!</h1>
+    <p>Please continue to get started.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-actions">
+    <a href="{% url 'login' %}" class="btn-primary">
+        Get Started
+    </a>
+</div>
+{% endblock %}

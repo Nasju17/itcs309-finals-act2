@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Too Many Attempts{% endblock %}
+
+{% block heading %}
+<div class="heading">
+  <h1>Too Many Attempts</h1>
+  <p>
+    This account is temporarily locked after too many failed login attempts.
+    Please wait 15 minutes and try again.
+  </p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card-footer">
+  <a href="{% url 'login' %}">Back to Log In</a>
+</div>
+{% endblock %}

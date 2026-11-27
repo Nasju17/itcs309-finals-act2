@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block card_class %}register-card{% endblock %}
+
+{% block heading %}
+<div class="heading">
+  <h1>Create Your Account</h1>
+  <p>Sign up in a few steps to get started.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+
+  <div class="fields register-grid">
+
+    <div class="register-field">
+      {% include "partials/field.html" with field=form.full_name %}
+    </div>
+
+    <div class="register-field">
+      {% include "partials/field.html" with field=form.username %}
+    </div>
+
+    <div class="register-field register-full">
+      {% include "partials/field.html" with field=form.email %}
+    </div>
+
+    <div class="register-field">
+      {% include "partials/field.html" with field=form.password1 %}
+    </div>
+
+    <div class="register-field">
+      {% include "partials/field.html" with field=form.password2 %}
+    </div>
+
+    <div class="register-field register-full">
+      <div class="check">
+        {{ form.terms }}
+        <label for="{{ form.terms.id_for_label }}">
+          I agree to the
+          <a href="#">Terms and Conditions</a>
+        </label>
+      </div>
+
+      {% for error in form.terms.errors %}
+        <p class="field-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <button type="submit" class="btn-primary">
+    Create Account
+  </button>
+</form>
+
+<div class="card-footer">
+  Already have an account?
+  <a href="{% url 'login' %}">Log In</a>
+</div>
+
+{% endblock %}

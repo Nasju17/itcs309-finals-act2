@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Log In{% endblock %}
+
+{% block heading %}
+<div class="heading">
+  <h1>Welcome Back!</h1>
+  <p>Log in to continue to your account.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+
+  {% if form.non_field_errors %}
+  <div class="alert alert-error" role="alert">
+    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="fields">
+    {% include "partials/field.html" with field=form.username %}
+    {% include "partials/field.html" with field=form.password %}
+
+    <div class="row-between">
+      <div class="check">
+        {{ form.remember_me }}
+        <label for="{{ form.remember_me.id_for_label }}">Remember Me</label>
+      </div>
+      <a href="{% url 'password_reset' %}">Forgot Password?</a>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-primary">Log In</button>
+</form>
+
+<div class="card-footer">
+  Don’t have an account? <a href="{% url 'register' %}">Sign Up</a>
+</div>
+
+{% endblock %}

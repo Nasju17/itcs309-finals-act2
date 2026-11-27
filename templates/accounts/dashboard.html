@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block card_class %}card-wide{% endblock %}
+
+{% block heading %}
+<div class="heading">
+  <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+  <p>You are logged in. Here is your account information.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<dl class="info">
+  <div class="info-row"><dt>Full name</dt><dd>{{ user.get_full_name|default:"Not provided" }}</dd></div>
+  <div class="info-row"><dt>Username</dt><dd>{{ user.username }}</dd></div>
+  <div class="info-row"><dt>Email</dt><dd>{{ user.email|default:"Not provided" }}</dd></div>
+  <div class="info-row"><dt>Member since</dt><dd>{{ user.date_joined|date:"F j, Y" }}</dd></div>
+  <div class="info-row"><dt>Last login</dt><dd>{{ user.last_login|date:"F j, Y, g:i A" }}</dd></div>
+  <div class="info-row">
+    <dt>Access level</dt>
+    <dd>{% if user.is_superuser %}Administrator{% elif user.is_staff %}Staff{% else %}Standard user{% endif %}</dd>
+  </div>
+</dl>
+
+<div class="notice">
+  {% if user.is_staff %}
+  <strong>Staff tools:</strong> your account is allowed to open the
+  <a href="{% url 'admin:index' %}">Admin Panel</a>.
+  {% else %}
+  <span class="muted">The Admin Panel is only available to staff accounts, so it is hidden for you.</span>
+  {% endif %}
+</div>
+
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="btn-secondary">Log Out</button>
+</form>
+{% endblock %}
